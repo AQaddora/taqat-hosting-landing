@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Sora, Space_Mono, Cairo } from "next/font/google";
+import { LangProvider } from "@/components/lang-context";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -58,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className={`${jakarta.variable} ${sora.variable} ${mono.variable} ${cairo.variable} font-sans antialiased`}
         style={{ margin: 0 }}
       >
-        {children}
+        <LangProvider>{children}</LangProvider>
       </body>
     </html>
   );
