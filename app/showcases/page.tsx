@@ -87,6 +87,9 @@ export default async function ShowcasesPage() {
 
         {/* ── Grid ── */}
         <section style={{ maxWidth: 1280, margin: "0 auto", padding: "56px 5vw" }}>
+          {projects.length === 0 && (
+            <p style={{ color: "#647488", fontSize: 16 }}>No showcases yet — check back soon.</p>
+          )}
           <div
             style={{
               display: "grid",

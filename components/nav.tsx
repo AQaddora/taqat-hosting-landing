@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLang } from "./lang-context";
 
 export function Nav() {
   const { lang, setLang, t } = useLang();
+  const pathname = usePathname();
+  const langToggleEnabled = pathname === "/";
 
   return (
     <nav
@@ -55,21 +58,24 @@ export function Nav() {
           >
             {t("Docs", "التوثيق")}
           </Link>
-          <button
-            onClick={() => setLang(lang === "en" ? "ar" : "en")}
-            style={{
-              background: "rgba(255,255,255,.08)",
-              border: "none",
-              borderRadius: 8,
-              padding: "5px 12px",
-              color: "#E7C98A",
-              fontSize: 13,
-              fontWeight: 700,
-              cursor: "pointer",
-            }}
-          >
-            {lang === "en" ? "عربي" : "EN"}
-          </button>
+          {langToggleEnabled && (
+            <button
+              onClick={() => setLang(lang === "en" ? "ar" : "en")}
+              aria-label={lang === "en" ? "Switch to Arabic" : "Switch to English"}
+              style={{
+                background: "rgba(255,255,255,.08)",
+                border: "none",
+                borderRadius: 8,
+                padding: "5px 12px",
+                color: "#E7C98A",
+                fontSize: 13,
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              {lang === "en" ? "عربي" : "EN"}
+            </button>
+          )}
           <a
             href="https://taqat.academy"
             style={{

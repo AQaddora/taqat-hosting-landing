@@ -49,4 +49,17 @@ describe("fetchShowcases", () => {
     expect(STATIC_SHOWCASES).toHaveLength(8);
     expect(STATIC_SHOWCASES.find((p) => p.id === "academy-guide")).toBeDefined();
   });
+
+  it("returns empty live list when API returns empty projects array", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({ projects: [] }),
+      })
+    );
+    const result = await fetchShowcases();
+    expect(result.isLive).toBe(true);
+    expect(result.projects).toHaveLength(0);
+  });
 });

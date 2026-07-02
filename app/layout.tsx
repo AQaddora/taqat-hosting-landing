@@ -35,7 +35,6 @@ export const metadata: Metadata = {
       "Deploy full-stack apps in minutes. Auto-detect your stack, one-click databases, in-browser terminal, native SSH.",
     url: "https://landing.apps.taqat.academy",
     siteName: "TAQAT Hosting",
-    images: [{ url: "/og.png", width: 1200, height: 630 }],
     locale: "en_US",
     type: "website",
   },
@@ -43,7 +42,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TAQAT Hosting",
     description: "Host your project on TAQAT Academy",
-    images: ["/og.png"],
   },
   icons: {
     icon: "/favicon.svg",
@@ -57,7 +55,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body
         className={`${jakarta.variable} ${sora.variable} ${mono.variable} ${cairo.variable} font-sans antialiased`}
-        style={{ margin: 0 }}
       >
         <LangProvider>{children}</LangProvider>
       </body>
