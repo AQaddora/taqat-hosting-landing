@@ -37,7 +37,7 @@ export function Footer() {
             {t("TAQAT Academy", "أكاديمية تقات")}
           </a>
           <a
-            href="https://brightgaza.org"
+            href="https://taqat-gaza.com"
             style={{ color: "#A9BAD0", fontSize: 13, textDecoration: "none" }}
           >
             {t("BrightGaza", "برايت غزة")}

@@ -328,7 +328,7 @@ export default function Home() {
               {t("Go to TAQAT Academy", "انتقل إلى أكاديمية تقات")}
             </a>
             <a
-              href="https://brightgaza.org"
+              href="https://taqat-gaza.com"
               style={{
                 background: "rgba(255,255,255,.1)",
                 color: "#fff",
